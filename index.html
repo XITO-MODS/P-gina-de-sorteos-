@@ -357,6 +357,11 @@
             <!-- VISTA DASHBOARD ADMIN -->
             <div id="admin-dashboard-view" class="hidden p-4 sm:p-6 space-y-5 max-h-[82vh] overflow-y-auto">
                 
+                <!-- Estado de Conexión Firebase / Render -->
+                <div id="admin-cloud-status" class="px-3.5 py-2.5 rounded-xl border text-xs flex items-center justify-between gap-2 bg-black/50 border-white/10 text-gray-300">
+                    <span id="admin-cloud-status-text">Verificando conexión con el servidor...</span>
+                </div>
+
                 <!-- Tarjetas de Estadísticas -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
                     <div class="bg-black/60 border border-white/10 rounded-xl p-3.5">
@@ -364,7 +369,7 @@
                         <span id="stat-total-devices" class="font-gamer text-2xl sm:text-3xl font-black text-white mt-1 block">0</span>
                     </div>
                     <div class="bg-amber-500/10 border border-amber-400/40 rounded-xl p-3.5">
-                        <span class="block text-[11px] font-gamer text-amber-300 uppercase">Ganadores VIP (10%)</span>
+                        <span class="block text-[11px] font-gamer text-amber-300 uppercase">Ganadores VIP (5%)</span>
                         <span id="stat-total-winners" class="font-gamer text-2xl sm:text-3xl font-black text-amber-400 mt-1 block">0</span>
                     </div>
                     <div class="bg-black/60 border border-white/10 rounded-xl p-3.5">
@@ -461,10 +466,11 @@
          * IMPORTANTE: Cambia API_BASE_URL por la URL de tu servidor en Render
          * (ejemplo: 'https://firebase-key-auth-api.onrender.com')
          */
-        const API_BASE_URL = 'https://TU-SERVIDOR-RENDER.onrender.com';
-        const isApiConfigured = API_BASE_URL && !API_BASE_URL.includes('TU-SERVIDOR-RENDER');
+        const RAW_API_BASE_URL = 'https://fire-base-server.onrender.com';
+        const API_BASE_URL = RAW_API_BASE_URL.trim().replace(/\/+$/, '');
+        const isApiConfigured = Boolean(API_BASE_URL && !API_BASE_URL.includes('TU-SERVIDOR-RENDER'));
 
-        const WIN_PROBABILITY = 0.10; // 10% de probabilidad de ganar PANEL VIP
+        const WIN_PROBABILITY = 0.05; // 5% de probabilidad de ganar PANEL VIP
         const ADMIN_PASSWORD_HASH = 'ab58bf645d369961fbfff13cbf834a17c4c72551b9178bd8983ffdd2e9aedad0';
         const OFFICIAL_WHATSAPP_DISPLAY = '+44 7428 795041';
         const OFFICIAL_WHATSAPP_NUMBER = '447428795041';
@@ -808,13 +814,18 @@
             else allRegistryRecords.push(entry);
 
             if (isApiConfigured) {
-                try {
-                    await fetch(`${API_BASE_URL}/api/giveaway/spin`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(entry),
-                    });
-                } catch (err) {}
+                const payload = JSON.stringify(entry);
+                for (let attempt = 0; attempt < 2; attempt++) {
+                    try {
+                        const res = await fetch(`${API_BASE_URL}/api/giveaway/spin`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: payload,
+                        });
+                        if (res.ok || res.status === 409) break;
+                    } catch (err) {}
+                    await new Promise(r => setTimeout(r, 1500));
+                }
             }
         }
 
@@ -1349,8 +1360,30 @@
         const adminResetAllBtn = document.getElementById('admin-reset-all-btn');
         const resetAllConfirmBar = document.getElementById('reset-all-confirm-bar');
 
+        let cloudStatusState = isApiConfigured ? 'connecting' : 'unconfigured';
+        let cloudStatusMessage = isApiConfigured
+            ? 'Conectando con Firebase...'
+            : '⚠️ Modo Local: falta reemplazar API_BASE_URL en index.html con la URL de tu servidor en Render.';
+
+        function updateCloudStatusBanner() {
+            const box = document.getElementById('admin-cloud-status');
+            const text = document.getElementById('admin-cloud-status-text');
+            if (!box || !text) return;
+            text.textContent = cloudStatusMessage;
+            if (cloudStatusState === 'ok') {
+                box.className = 'px-3.5 py-2.5 rounded-xl border text-xs flex items-center justify-between gap-2 bg-emerald-500/10 border-emerald-400/40 text-emerald-300';
+            } else if (cloudStatusState === 'error') {
+                box.className = 'px-3.5 py-2.5 rounded-xl border text-xs flex items-center justify-between gap-2 bg-rose-500/10 border-rose-400/40 text-rose-300';
+            } else {
+                box.className = 'px-3.5 py-2.5 rounded-xl border text-xs flex items-center justify-between gap-2 bg-amber-500/10 border-amber-400/40 text-amber-200';
+            }
+        }
+
         async function fetchCloudRecords() {
-            if (!isApiConfigured || !adminSessionPassword) return;
+            if (!isApiConfigured || !adminSessionPassword) {
+                updateCloudStatusBanner();
+                return;
+            }
             try {
                 const res = await fetch(`${API_BASE_URL}/api/giveaway/records`, {
                     headers: { 'x-giveaway-admin': adminSessionPassword },
@@ -1360,8 +1393,17 @@
                     if (Array.isArray(data.records)) {
                         allRegistryRecords = data.records;
                     }
+                    cloudStatusState = 'ok';
+                    cloudStatusMessage = `🟢 Conectado a Firebase (${API_BASE_URL})`;
+                } else {
+                    cloudStatusState = 'error';
+                    cloudStatusMessage = `🔴 Error HTTP ${res.status} en ${API_BASE_URL}/api/giveaway/records (verifica que subiste giveaway.js y server.js a Render).`;
                 }
-            } catch (err) {}
+            } catch (err) {
+                cloudStatusState = 'error';
+                cloudStatusMessage = `🔴 No se pudo conectar con ${API_BASE_URL} (Render puede estar dormido o la URL es incorrecta).`;
+            }
+            updateCloudStatusBanner();
         }
 
         function openAdminModal() {
@@ -1410,6 +1452,9 @@
                         isAdminAuthenticated = true;
                         adminSessionPassword = entered;
                         allRegistryRecords = Array.isArray(data.records) ? data.records : [];
+                        cloudStatusState = 'ok';
+                        cloudStatusMessage = `🟢 Conectado a Firebase (${API_BASE_URL})`;
+                        updateCloudStatusBanner();
                         adminLoginError.classList.add('hidden');
                         adminLoginView.classList.add('hidden');
                         adminDashboardView.classList.remove('hidden');
@@ -1427,6 +1472,7 @@
                 adminLoginError.classList.add('hidden');
                 adminLoginView.classList.add('hidden');
                 adminDashboardView.classList.remove('hidden');
+                updateCloudStatusBanner();
                 showToast('Bienvenido al Panel Owner de XITO MODS', '👑');
                 renderAdminDashboard();
             } else {
