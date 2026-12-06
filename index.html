@@ -521,6 +521,16 @@
         let isAdminAuthenticated = false;
         let adminSessionPassword = '';
 
+        async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+                return await fetch(url, { ...options, signal: controller.signal });
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
         async function sha256Hex(text) {
             const msgBuffer = new TextEncoder().encode(text);
             const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
@@ -813,20 +823,31 @@
             if (idx >= 0) allRegistryRecords[idx] = entry;
             else allRegistryRecords.push(entry);
 
+            // Enviar a Render/Firebase en segundo plano sin trabar la pantalla del usuario
             if (isApiConfigured) {
-                const payload = JSON.stringify(entry);
-                for (let attempt = 0; attempt < 2; attempt++) {
-                    try {
-                        const res = await fetch(`${API_BASE_URL}/api/giveaway/spin`, {
+                syncParticipationToCloud(entry);
+            }
+        }
+
+        async function syncParticipationToCloud(entry) {
+            const payload = JSON.stringify(entry);
+            for (let attempt = 0; attempt < 3; attempt++) {
+                try {
+                    const res = await fetchWithTimeout(
+                        `${API_BASE_URL}/api/giveaway/spin`,
+                        {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
                             body: payload,
-                        });
-                        if (res.ok || res.status === 409) break;
-                    } catch (err) {}
-                    await new Promise(r => setTimeout(r, 1500));
-                }
+                            keepalive: true,
+                        },
+                        15000
+                    );
+                    if (res.ok || res.status === 409) return true;
+                } catch (err) {}
+                await new Promise(r => setTimeout(r, 2500));
             }
+            return false;
         }
 
         async function checkExistingParticipation(fp) {
@@ -834,7 +855,7 @@
 
             if (isApiConfigured) {
                 try {
-                    const res = await fetch(`${API_BASE_URL}/api/giveaway/status/${encodeURIComponent(fp)}`);
+                    const res = await fetchWithTimeout(`${API_BASE_URL}/api/giveaway/status/${encodeURIComponent(fp)}`, {}, 4000);
                     if (res.ok) {
                         const data = await res.json();
                         if (data.locked === false) {
@@ -1116,7 +1137,9 @@
                 resetCount: prevResetCount
             };
 
-            await persistParticipation(record);
+            try {
+                await persistParticipation(record);
+            } catch (e) {}
 
             if (record.wonVIP) {
                 playWinSound();
@@ -1681,6 +1704,9 @@
         window.onload = async function () {
             resizeCanvas();
 
+            if (isApiConfigured) {
+                fetchWithTimeout(`${API_BASE_URL}/health`, {}, 15000).catch(() => {});
+            }
             deviceFingerprint = await generateFingerprint();
             document.getElementById('device-id-display').textContent = `ID Dispositivo: ${deviceFingerprint}`;
 
