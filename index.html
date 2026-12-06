@@ -3,7 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06070d">
+    <meta name="description" content="Gran Sorteo Oficial de Panel VIP - XITO MODS. Gira la ruleta oficial, participa con tu usuario y reclama tu premio.">
+    <meta property="og:title" content="XITO MODS | Gran Sorteo Panel VIP">
+    <meta property="og:description" content="Gira la ruleta oficial de XITO MODS. Solo tienes 1 oportunidad única por dispositivo.">
     <title>XITO MODS | Gran Sorteo Panel VIP</title>
+    <!-- Favicon SVG integrado -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2306070d' stroke='%2300f3ff' stroke-width='4'/%3E%3Ctext x='32' y='40' font-family='Arial Black,sans-serif' font-size='22' font-weight='900' fill='%2339ff14' text-anchor='middle'%3EXM%3C/text%3E%3C/svg%3E">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Orbitron & Inter -->
@@ -94,12 +100,10 @@
             box-shadow: 0 0 22px rgba(57, 255, 20, 0.65), 0 0 40px rgba(0, 243, 255, 0.45);
         }
 
-        /* Pointer Triangle Glow */
         .wheel-pointer {
             filter: drop-shadow(0 4px 10px rgba(0, 243, 255, 0.9));
         }
 
-        /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -117,7 +121,7 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-cyber-cyan selection:text-black">
 
-    <!-- Notificación Flotante (Reemplazo seguro de alert) -->
+    <!-- Notificación Flotante -->
     <div id="toast-notification" class="fixed top-5 right-5 z-50 transform translate-x-full opacity-0 transition-all duration-300 pointer-events-none max-w-sm w-full px-4">
         <div id="toast-box" class="glass-panel rounded-xl p-4 shadow-2xl border-l-4 border-cyber-cyan flex items-center gap-3">
             <div id="toast-icon" class="text-cyber-cyan text-xl font-bold">⚡</div>
@@ -128,14 +132,13 @@
     <!-- Header / Encabezado Principal -->
     <header class="w-full pt-6 pb-4 px-4 text-center relative z-10">
         <div class="max-w-4xl mx-auto flex flex-col items-center">
-            <!-- Avatar Oficial del Canal en Cabecera -->
+            <!-- Avatar Oficial del Canal -->
             <div class="relative mb-3 animate-float">
                 <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-emerald-400 via-cyber-cyan to-amber-400 logo-neon-ring overflow-hidden">
                     <img 
                         id="header-avatar-img"
-                        src="image_31fa29.jpg" 
+                        src=""
                         alt="Logo Oficial XITO MODS" 
-                        onerror="applyXitoFallbackAvatar(this)"
                         class="w-full h-full object-cover object-center rounded-full bg-cyber-bg block"
                     >
                 </div>
@@ -178,7 +181,6 @@
         
         <!-- Columna Izquierda / Superior: Ruleta Interactiva -->
         <div class="lg:col-span-7 flex flex-col items-center justify-center relative">
-            <!-- Contenedor de la Ruleta -->
             <div class="relative w-full max-w-[340px] sm:max-w-[430px] aspect-square flex items-center justify-center">
                 
                 <!-- Halo de luz trasero -->
@@ -201,10 +203,9 @@
                 <!-- Marco Exterior Neón -->
                 <div class="w-full h-full rounded-full p-2.5 sm:p-3.5 bg-gradient-to-b from-cyber-cyan via-cyber-purple to-amber-400 shadow-[0_0_40px_rgba(0,243,255,0.3)] relative">
                     <div class="w-full h-full rounded-full bg-cyber-bg p-1.5 relative flex items-center justify-center">
-                        <!-- Canvas de la Ruleta -->
                         <canvas id="wheelCanvas" class="w-full h-full rounded-full block"></canvas>
 
-                        <!-- Botón Central Decorativo / Núcleo -->
+                        <!-- Núcleo Central -->
                         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-gray-900 to-black border-2 border-cyber-cyan shadow-[0_0_20px_rgba(0,243,255,0.7)] flex items-center justify-center z-20 pointer-events-none">
                             <span class="font-gamer font-black text-[10px] sm:text-xs text-center leading-none text-cyber-cyan tracking-tighter">XITO<br><span class="text-white">MODS</span></span>
                         </div>
@@ -221,10 +222,10 @@
             </div>
         </div>
 
-        <!-- Columna Derecha / Inferior: Panel de Control o Comprobante Bloqueado -->
+        <!-- Columna Derecha / Inferior: Panel de Control o Comprobante -->
         <div class="lg:col-span-5 w-full">
             
-            <!-- VISTA 1: Formulario de Participación (Solo visible si NO ha jugado aún) -->
+            <!-- VISTA 1: Formulario de Participación -->
             <div id="play-panel" class="glass-panel rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
                 <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyber-cyan via-cyber-purple to-amber-400"></div>
 
@@ -273,10 +274,8 @@
                 </form>
             </div>
 
-            <!-- VISTA 2: Resultado y Comprobante Permanente (Bloqueo Anti-Trampas) -->
-            <div id="result-panel" class="hidden rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden transition-all duration-500">
-                <!-- Se rellena dinámicamente según si ganó o perdió -->
-            </div>
+            <!-- VISTA 2: Resultado y Comprobante Permanente -->
+            <div id="result-panel" class="hidden rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden transition-all duration-500"></div>
 
         </div>
     </main>
@@ -355,17 +354,17 @@
                 </form>
             </div>
 
-            <!-- VISTA DASHBOARD ADMIN (Autenticado) -->
+            <!-- VISTA DASHBOARD ADMIN -->
             <div id="admin-dashboard-view" class="hidden p-4 sm:p-6 space-y-5 max-h-[82vh] overflow-y-auto">
                 
-                <!-- Tarjetas de Estadísticas en Tiempo Real -->
+                <!-- Tarjetas de Estadísticas -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
                     <div class="bg-black/60 border border-white/10 rounded-xl p-3.5">
                         <span class="block text-[11px] font-gamer text-gray-400 uppercase">Total Dispositivos</span>
                         <span id="stat-total-devices" class="font-gamer text-2xl sm:text-3xl font-black text-white mt-1 block">0</span>
                     </div>
                     <div class="bg-amber-500/10 border border-amber-400/40 rounded-xl p-3.5">
-                        <span class="block text-[11px] font-gamer text-amber-300 uppercase">Ganadores VIP (5%)</span>
+                        <span class="block text-[11px] font-gamer text-amber-300 uppercase">Ganadores VIP (10%)</span>
                         <span id="stat-total-winners" class="font-gamer text-2xl sm:text-3xl font-black text-amber-400 mt-1 block">0</span>
                     </div>
                     <div class="bg-black/60 border border-white/10 rounded-xl p-3.5">
@@ -378,7 +377,7 @@
                     </div>
                 </div>
 
-                <!-- Barra de Búsqueda, Filtros y Acciones Masivas -->
+                <!-- Barra de Búsqueda, Filtros y Acciones -->
                 <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-black/50 p-3.5 rounded-xl border border-white/10">
                     <div class="flex flex-col sm:flex-row gap-2.5 flex-grow">
                         <input 
@@ -398,6 +397,13 @@
                     <div class="flex items-center gap-2 shrink-0">
                         <button 
                             type="button" 
+                            id="admin-refresh-btn"
+                            class="px-3.5 py-2 rounded-lg bg-cyber-cyan/15 hover:bg-cyber-cyan/30 border border-cyber-cyan/40 text-cyber-cyan font-gamer font-bold text-xs uppercase transition cursor-pointer"
+                        >
+                            ↻ Actualizar
+                        </button>
+                        <button 
+                            type="button" 
                             id="admin-reset-all-btn"
                             class="px-3.5 py-2 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-500/50 text-rose-300 font-gamer font-bold text-xs uppercase transition cursor-pointer"
                         >
@@ -406,7 +412,7 @@
                     </div>
                 </div>
 
-                <!-- Confirmación Inline para Reinicio Masivo (Sin alert/confirm nativo) -->
+                <!-- Confirmación Inline para Reinicio Masivo -->
                 <div id="reset-all-confirm-bar" class="hidden p-3.5 rounded-xl bg-rose-950/80 border border-rose-500 flex flex-col sm:flex-row items-center justify-between gap-3">
                     <p class="text-xs sm:text-sm text-rose-200 font-medium">
                         ⚠️ ¿Seguro que deseas reiniciar el intento de <strong>TODOS</strong> los dispositivos registrados? Todos podrán volver a girar 1 vez.
@@ -421,7 +427,7 @@
                     </div>
                 </div>
 
-                <!-- Lista / Tabla de Dispositivos Registrados -->
+                <!-- Tabla de Dispositivos Registrados -->
                 <div class="bg-black/60 border border-white/10 rounded-xl overflow-hidden">
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse">
@@ -436,7 +442,7 @@
                             </thead>
                             <tbody id="admin-devices-tbody" class="divide-y divide-white/10 text-xs sm:text-sm">
                                 <tr>
-                                    <td colspan="5" class="py-8 text-center text-gray-500">Cargando registros de dispositivos...</td>
+                                    <td colspan="5" class="py-8 text-center text-gray-500">No hay registros disponibles aún.</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -447,29 +453,28 @@
         </div>
     </div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
+    <script>
         /**
          * ============================================================================
-         * CONFIGURACIÓN DEL SORTEO - XITO MODS (5% PROB + ADMIN PANEL + CLOUD SYNC)
+         * CONFIGURACIÓN PRINCIPAL DEL SORTEO - XITO MODS
          * ============================================================================
+         * IMPORTANTE: Cambia API_BASE_URL por la URL de tu servidor en Render
+         * (ejemplo: 'https://firebase-key-auth-api.onrender.com')
          */
-        const WIN_PROBABILITY = 0.05; // 5% exacto de probabilidad de ganar PANEL VIP
-        const ADMIN_PASSWORD = 'XITOMODS-OWNER-OENX928@#';
+        const API_BASE_URL = 'https://TU-SERVIDOR-RENDER.onrender.com';
+        const isApiConfigured = API_BASE_URL && !API_BASE_URL.includes('TU-SERVIDOR-RENDER');
+
+        const WIN_PROBABILITY = 0.10; // 10% de probabilidad de ganar PANEL VIP
+        const ADMIN_PASSWORD_HASH = 'ab58bf645d369961fbfff13cbf834a17c4c72551b9178bd8983ffdd2e9aedad0';
         const OFFICIAL_WHATSAPP_DISPLAY = '+44 7428 795041';
         const OFFICIAL_WHATSAPP_NUMBER = '447428795041';
-        const CHANNEL_LOGO_SRC = 'image_31fa29.jpg';
         const CAMPAIGN_VERSION = 'v4';
         const STORAGE_KEY = `xito_mods_vip_giveaway_${CAMPAIGN_VERSION}`;
         const DB_NAME = `XitoModsGiveawayDB_${CAMPAIGN_VERSION}`;
         const DB_STORE = `participation_records_${CAMPAIGN_VERSION}`;
-        const LEGACY_VERSIONS = ['v1', 'v2', 'v3'];
 
-        // Generar avatar ilustrado SVG en Data URI garantizado si image_31fa29.jpg falla en vista previa externa
-        const XITO_FALLBACK_SVG_URI = "data:image/svg+xml;utf8," + encodeURIComponent(`
+        // Avatar oficial integrado en SVG (autónomo, sin archivos externos ni errores 404)
+        const XITO_AVATAR_SVG_URI = "data:image/svg+xml;utf8," + encodeURIComponent(`
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
                 <defs>
                     <radialGradient id="bgGrad" cx="50%" cy="45%" r="55%">
@@ -489,62 +494,32 @@
                     </linearGradient>
                 </defs>
                 <circle cx="120" cy="120" r="118" fill="url(#bgGrad)" stroke="url(#shieldGrad)" stroke-width="5"/>
-                <!-- Escudo Cyber -->
                 <path d="M52 46 L120 26 L188 46 L182 142 C178 175 148 198 120 212 C92 198 62 175 58 142 Z" fill="#0b1922" stroke="url(#shieldGrad)" stroke-width="4"/>
-                <!-- Llamas Neón -->
                 <path d="M74 148 C64 120 82 95 78 78 C92 92 94 110 100 94 C110 70 130 70 140 94 C146 110 148 92 162 78 C158 95 176 120 166 148 Z" fill="url(#fireGrad)" opacity="0.85"/>
-                <!-- Silueta Gamer / Máscara Calavera -->
                 <circle cx="120" cy="96" r="30" fill="#111827" stroke="#39ff14" stroke-width="2.5"/>
-                <!-- Cabello Anime -->
                 <path d="M88 92 L82 68 L100 76 L112 58 L124 74 L140 60 L146 78 L158 70 L152 94 Z" fill="#0f172a" stroke="#39ff14" stroke-width="2"/>
-                <!-- Visor Cyber Izquierdo -->
                 <rect x="122" y="86" width="22" height="12" rx="3" fill="#00f3ff" opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
                 <circle cx="106" cy="92" r="3.5" fill="#38bdf8"/>
-                <!-- Máscara Calavera -->
                 <path d="M98 102 L142 102 L136 124 L120 130 L104 124 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
                 <path d="M116 110 L120 105 L124 110 Z" fill="#0f172a"/>
                 <line x1="108" y1="118" x2="132" y2="118" stroke="#0f172a" stroke-width="2"/>
-                <!-- Chaleco Táctico -->
                 <path d="M76 164 C80 138 98 132 120 132 C142 132 160 138 164 164 Z" fill="#1e293b" stroke="#00f3ff" stroke-width="2"/>
-                <!-- Banner XITO MODS -->
                 <rect x="26" y="154" width="188" height="36" rx="8" fill="#060913" stroke="#39ff14" stroke-width="2.5"/>
                 <text x="120" y="178" font-family="Arial Black, sans-serif" font-weight="900" font-size="21" fill="#ffffff" stroke="#10b981" stroke-width="0.8" text-anchor="middle" letter-spacing="1">XITO MODS</text>
             </svg>
         `);
 
-        window.applyXitoFallbackAvatar = function(imgEl) {
-            imgEl.onerror = null;
-            imgEl.src = XITO_FALLBACK_SVG_URI;
-        };
+        document.getElementById('header-avatar-img').src = XITO_AVATAR_SVG_URI;
 
-        // Configuración e Inicialización de Firebase Firestore
-        let db = null;
-        let auth = null;
-        let currentFirebaseUser = null;
         let allRegistryRecords = [];
         let isAdminAuthenticated = false;
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'xito-mods-vip-giveaway';
+        let adminSessionPassword = '';
 
-        async function initFirebaseBackend() {
-            try {
-                if (typeof __firebase_config === 'undefined') return false;
-                const firebaseConfig = JSON.parse(__firebase_config);
-                const app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
-                    currentFirebaseUser = cred.user;
-                } else {
-                    const cred = await signInAnonymously(auth);
-                    currentFirebaseUser = cred.user;
-                }
-                return true;
-            } catch (err) {
-                console.warn('Modo respaldo local activo:', err);
-                return false;
-            }
+        async function sha256Hex(text) {
+            const msgBuffer = new TextEncoder().encode(text);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
         }
 
         function getDeviceSummary() {
@@ -565,7 +540,6 @@
             return `${os} • ${browser} (${screen.width}x${screen.height})`;
         }
 
-        // Segmentos de la ruleta (8 segmentos)
         const SEGMENTS = [
             { label: 'PANEL VIP', isWinner: true, bg: '#ffd700', text: '#000000', border: '#ffffff' },
             { label: 'SIGUE INTENTANDO', isWinner: false, bg: '#13182b', text: '#94a3b8', border: '#00f3ff' },
@@ -577,14 +551,12 @@
             { label: 'SIN PREMIO', isWinner: false, bg: '#0f172a', text: '#94a3b8', border: '#00f3ff' }
         ];
 
-        // Estado global de la aplicación
         let currentRotation = 0;
         let isSpinning = false;
         let soundEnabled = true;
         let audioCtx = null;
         let deviceFingerprint = '';
 
-        // Referencias DOM
         const canvas = document.getElementById('wheelCanvas');
         const ctx = canvas.getContext('2d');
         const spinForm = document.getElementById('spin-form');
@@ -595,11 +567,6 @@
         const resultPanel = document.getElementById('result-panel');
         const toggleSoundBtn = document.getElementById('toggle-sound-btn');
 
-        /**
-         * ============================================================================
-         * SISTEMA DE AUDIO SINTETIZADO (WEB AUDIO API)
-         * ============================================================================
-         */
         function initAudio() {
             if (!audioCtx) {
                 const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -683,11 +650,6 @@
             if (soundEnabled) playTickSound();
         });
 
-        /**
-         * ============================================================================
-         * SISTEMA ANTI-TRAMPAS Y PERSISTENCIA MULTI-CAPA + SINCRONIZACIÓN CLOUD
-         * ============================================================================
-         */
         async function generateFingerprint() {
             try {
                 const fpCanvas = document.createElement('canvas');
@@ -711,21 +673,11 @@
                 ].join('|');
 
                 if (window.crypto && window.crypto.subtle) {
-                    const msgBuffer = new TextEncoder().encode(rawString);
-                    const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-                    const hashArray = Array.from(new Uint8Array(hashBuffer));
-                    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 16).toUpperCase();
-                } else {
-                    let hash = 0;
-                    for (let i = 0; i < rawString.length; i++) {
-                        hash = ((hash << 5) - hash) + rawString.charCodeAt(i);
-                        hash |= 0;
-                    }
-                    return Math.abs(hash).toString(16).toUpperCase().padStart(12, 'X');
+                    const hashHex = await sha256Hex(rawString);
+                    return hashHex.slice(0, 16).toUpperCase();
                 }
-            } catch (e) {
-                return 'FP-' + Math.random().toString(36).substring(2, 10).toUpperCase();
-            }
+            } catch (e) {}
+            return 'FP-' + Math.random().toString(36).substring(2, 10).toUpperCase();
         }
 
         function setCookie(name, value, days = 3650) {
@@ -741,8 +693,8 @@
                 const nameEQ = name + "=";
                 const ca = document.cookie.split(';');
                 for (let i = 0; i < ca.length; i++) {
-                    let c = ca[i].trim();
-                    if (c.indexOf(nameEQ) === 0) return decodeURIComponent(c.substring(nameEQ.length, c.length));
+                    const c = ca[i].trim();
+                    if (c.indexOf(nameEQ) === 0) return decodeURIComponent(c.substring(nameEQ.length));
                 }
             } catch (e) {}
             return null;
@@ -761,8 +713,7 @@
                     request.onsuccess = (e) => {
                         const dbObj = e.target.result;
                         const tx = dbObj.transaction(DB_STORE, 'readwrite');
-                        const store = tx.objectStore(DB_STORE);
-                        store.put({ id: 'primary_record', ...record });
+                        tx.objectStore(DB_STORE).put({ id: 'primary_record', ...record });
                         tx.oncomplete = () => resolve(true);
                         tx.onerror = () => resolve(false);
                     };
@@ -786,8 +737,7 @@
                     request.onsuccess = (e) => {
                         const dbObj = e.target.result;
                         const tx = dbObj.transaction(DB_STORE, 'readonly');
-                        const store = tx.objectStore(DB_STORE);
-                        const getReq = store.get('primary_record');
+                        const getReq = tx.objectStore(DB_STORE).get('primary_record');
                         getReq.onsuccess = () => resolve(getReq.result || null);
                         getReq.onerror = () => resolve(null);
                     };
@@ -839,72 +789,49 @@
             try { localStorage.setItem(`${STORAGE_KEY}_${record.fingerprint}`, serialized); } catch (e) {}
             await saveToIndexedDB(record);
 
-            // Guardar en el Registro Global de Dispositivos (Firestore)
-            if (db && currentFirebaseUser) {
-                try {
-                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'spins_registry', record.fingerprint);
-                    await setDoc(docRef, {
-                        deviceId: record.fingerprint,
-                        username: record.username,
-                        registrationCode: record.code,
-                        outcome: record.resultLabel,
-                        isWinner: record.wonVIP,
-                        deviceInfo: record.deviceInfo || getDeviceSummary(),
-                        timestamp: record.timestamp,
-                        finalRotation: record.finalRotation,
-                        isLocked: true,
-                        resetCount: record.resetCount || 0,
-                        updatedAt: Date.now()
-                    });
-                } catch (err) {
-                    console.warn('Error sincronizando registro cloud:', err);
-                }
-            }
-        }
+            const entry = {
+                deviceId: record.fingerprint,
+                username: record.username,
+                registrationCode: record.code,
+                outcome: record.resultLabel,
+                isWinner: record.wonVIP,
+                deviceInfo: record.deviceInfo || getDeviceSummary(),
+                timestamp: record.timestamp,
+                finalRotation: record.finalRotation,
+                isLocked: true,
+                resetCount: record.resetCount || 0,
+                updatedAt: Date.now()
+            };
 
-        async function purgeLegacyStorage(fp) {
-            for (const ver of LEGACY_VERSIONS) {
-                const legacyKey = `xito_mods_vip_giveaway_${ver}`;
-                const legacyDbName = `XitoModsGiveawayDB_${ver}`;
+            const idx = allRegistryRecords.findIndex(r => r.deviceId === record.fingerprint);
+            if (idx >= 0) allRegistryRecords[idx] = entry;
+            else allRegistryRecords.push(entry);
+
+            if (isApiConfigured) {
                 try {
-                    localStorage.removeItem(legacyKey);
-                    localStorage.removeItem(`${legacyKey}_${fp}`);
-                    Object.keys(localStorage).forEach((k) => {
-                        if (k.startsWith(legacyKey)) localStorage.removeItem(k);
+                    await fetch(`${API_BASE_URL}/api/giveaway/spin`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(entry),
                     });
-                } catch (e) {}
-                try {
-                    sessionStorage.removeItem(legacyKey);
-                    sessionStorage.removeItem(`${legacyKey}_${fp}`);
-                } catch (e) {}
-                try {
-                    document.cookie = `${legacyKey}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;SameSite=Strict`;
-                } catch (e) {}
-                try {
-                    if (window.indexedDB && indexedDB.deleteDatabase) {
-                        indexedDB.deleteDatabase(legacyDbName);
-                    }
-                } catch (e) {}
+                } catch (err) {}
             }
         }
 
         async function checkExistingParticipation(fp) {
             let foundRecord = null;
-            let currentResetCount = 0;
 
-            // Primero consultar el Registro Global en la nube para verificar si el Admin reinició este dispositivo
-            if (db && currentFirebaseUser) {
+            if (isApiConfigured) {
                 try {
-                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'spins_registry', fp);
-                    const snap = await getDoc(docRef);
-                    if (snap.exists()) {
-                        const cloudData = snap.data();
-                        currentResetCount = cloudData.resetCount || 0;
-                        if (cloudData.isLocked === false) {
-                            // El propietario reinició este dispositivo desde el Panel Admin
+                    const res = await fetch(`${API_BASE_URL}/api/giveaway/status/${encodeURIComponent(fp)}`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data.locked === false) {
                             await clearLocalDeviceLocks(fp);
                             return null;
-                        } else {
+                        }
+                        if (data.locked && data.record) {
+                            const cloudData = data.record;
                             foundRecord = {
                                 username: cloudData.username,
                                 wonVIP: cloudData.isWinner,
@@ -914,16 +841,13 @@
                                 fingerprint: cloudData.deviceId,
                                 deviceInfo: cloudData.deviceInfo,
                                 finalRotation: cloudData.finalRotation || 0,
-                                resetCount: currentResetCount
+                                resetCount: cloudData.resetCount || 0
                             };
                         }
                     }
-                } catch (err) {
-                    console.warn('Error verificando estado cloud:', err);
-                }
+                } catch (err) {}
             }
 
-            // Revisar capas locales si no hubo respuesta concluyente
             if (!foundRecord) {
                 try {
                     const ls = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(`${STORAGE_KEY}_${fp}`);
@@ -948,12 +872,27 @@
             }
 
             if (foundRecord) {
-                // Re-sincronizar localmente (y subir si aún no estaba en cloud)
                 const serialized = JSON.stringify(foundRecord);
                 try { localStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
                 try { sessionStorage.setItem(STORAGE_KEY, serialized); } catch (e) {}
                 setCookie(STORAGE_KEY, serialized, 3650);
                 await saveToIndexedDB(foundRecord);
+
+                if (!allRegistryRecords.some(r => r.deviceId === foundRecord.fingerprint)) {
+                    allRegistryRecords.push({
+                        deviceId: foundRecord.fingerprint,
+                        username: foundRecord.username,
+                        registrationCode: foundRecord.code,
+                        outcome: foundRecord.resultLabel,
+                        isWinner: foundRecord.wonVIP,
+                        deviceInfo: foundRecord.deviceInfo || getDeviceSummary(),
+                        timestamp: foundRecord.timestamp,
+                        finalRotation: foundRecord.finalRotation || 0,
+                        isLocked: true,
+                        resetCount: foundRecord.resetCount || 0,
+                        updatedAt: Date.now()
+                    });
+                }
             }
 
             return foundRecord;
@@ -970,18 +909,13 @@
             usernameInput.value = '';
         }
 
-        /**
-         * ============================================================================
-         * RENDERIZADO DE LA RULETA EN CANVAS DE ALTA DEFINICIÓN
-         * ============================================================================
-         */
         function resizeCanvas() {
             const container = canvas.parentElement;
             const size = container.clientWidth;
             const dpr = window.devicePixelRatio || 1;
             canvas.width = size * dpr;
             canvas.height = size * dpr;
-            ctx.scale(dpr, dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             drawWheel(size);
         }
 
@@ -1047,11 +981,6 @@
             ctx.stroke();
         }
 
-        /**
-         * ============================================================================
-         * LÓGICA MATEMÁTICA EXACTA DEL SORTEO (5% VIP / 95% NO GANADOR)
-         * ============================================================================
-         */
         function determineOutcomeAndTargetAngle() {
             let randomValue;
             if (window.crypto && window.crypto.getRandomValues) {
@@ -1062,16 +991,11 @@
                 randomValue = Math.random();
             }
 
-            // Probabilidad exacta del 5% (0.05)
             const wonVIP = randomValue < WIN_PROBABILITY;
-
-            let targetIndex;
-            if (wonVIP) {
-                targetIndex = 0; // Índice 0 = PANEL VIP
-            } else {
-                const losingIndices = [1, 2, 3, 4, 5, 6, 7];
-                targetIndex = losingIndices[Math.floor(Math.random() * losingIndices.length)];
-            }
+            const losingIndices = [1, 2, 3, 4, 5, 6, 7];
+            const targetIndex = wonVIP
+                ? 0
+                : losingIndices[Math.floor(Math.random() * losingIndices.length)];
 
             const numSegments = SEGMENTS.length;
             const arc = (2 * Math.PI) / numSegments;
@@ -1098,35 +1022,22 @@
             };
         }
 
-        function generateVerificationCode(wonVIP, username, fp) {
+        function generateVerificationCode(fp) {
             const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
             const getRandomBlock = (len) => {
                 let block = '';
                 if (window.crypto && window.crypto.getRandomValues) {
                     const arr = new Uint32Array(len);
                     window.crypto.getRandomValues(arr);
-                    for (let i = 0; i < len; i++) {
-                        block += chars[arr[i] % chars.length];
-                    }
+                    for (let i = 0; i < len; i++) block += chars[arr[i] % chars.length];
                 } else {
-                    for (let i = 0; i < len; i++) {
-                        block += chars[Math.floor(Math.random() * chars.length)];
-                    }
+                    for (let i = 0; i < len; i++) block += chars[Math.floor(Math.random() * chars.length)];
                 }
                 return block;
             };
-
-            const block1 = getRandomBlock(4);
-            const block2 = getRandomBlock(4);
-            const fpTag = (fp || 'XITO').slice(0, 4).toUpperCase();
-            return `XITO-REG-${block1}-${block2}-${fpTag}`;
+            return `XITO-REG-${getRandomBlock(4)}-${getRandomBlock(4)}-${(fp || 'XITO').slice(0, 4).toUpperCase()}`;
         }
 
-        /**
-         * ============================================================================
-         * ANIMACIÓN DE GIRO FLUIDA CON EASING Y DETECCIÓN DE CLICS
-         * ============================================================================
-         */
         function spinWheel(username) {
             if (isSpinning) return;
             isSpinning = true;
@@ -1143,15 +1054,14 @@
             const duration = 6200;
             const startTime = performance.now();
 
-            const numSegments = SEGMENTS.length;
-            const arc = (2 * Math.PI) / numSegments;
+            const arc = (2 * Math.PI) / SEGMENTS.length;
             let lastTickIndex = Math.floor(startRotation / arc);
 
             function animate(now) {
                 const elapsed = now - startTime;
                 const progress = Math.min(elapsed / duration, 1);
-
                 const easeOut = 1 - Math.pow(1 - progress, 5);
+
                 currentRotation = startRotation + (targetRotation - startRotation) * easeOut;
 
                 const currentTickIndex = Math.floor(currentRotation / arc);
@@ -1160,8 +1070,7 @@
                     lastTickIndex = currentTickIndex;
                 }
 
-                const size = canvas.parentElement.clientWidth;
-                drawWheel(size);
+                drawWheel(canvas.parentElement.clientWidth);
 
                 if (progress < 1) {
                     requestAnimationFrame(animate);
@@ -1176,13 +1085,11 @@
         async function finishSpin(username, outcome) {
             isSpinning = false;
 
-            const now = new Date();
-            const formattedDate = now.toLocaleDateString('es-MX', {
+            const formattedDate = new Date().toLocaleDateString('es-MX', {
                 year: 'numeric', month: 'short', day: '2-digit',
                 hour: '2-digit', minute: '2-digit', second: '2-digit'
             });
 
-            // Preservar el contador de reinicios previos si este dispositivo ya había sido reiniciado antes
             const existingCloudItem = allRegistryRecords.find(r => r.deviceId === deviceFingerprint);
             const prevResetCount = existingCloudItem ? (existingCloudItem.resetCount || 0) : 0;
 
@@ -1190,7 +1097,7 @@
                 username: username,
                 wonVIP: outcome.wonVIP,
                 resultLabel: outcome.segmentLabel,
-                code: generateVerificationCode(outcome.wonVIP, username, deviceFingerprint),
+                code: generateVerificationCode(deviceFingerprint),
                 timestamp: formattedDate,
                 fingerprint: deviceFingerprint,
                 deviceInfo: getDeviceSummary(),
@@ -1212,45 +1119,22 @@
 
         function triggerVIPConfetti() {
             if (typeof confetti === 'function') {
-                const duration = 4000;
-                const end = Date.now() + duration;
-
+                const end = Date.now() + 4000;
                 (function frame() {
-                    confetti({
-                        particleCount: 6,
-                        angle: 60,
-                        spread: 65,
-                        origin: { x: 0 },
-                        colors: ['#ffd700', '#00f3ff', '#b026ff', '#ffffff']
-                    });
-                    confetti({
-                        particleCount: 6,
-                        angle: 120,
-                        spread: 65,
-                        origin: { x: 1 },
-                        colors: ['#ffd700', '#00f3ff', '#b026ff', '#ffffff']
-                    });
-
-                    if (Date.now() < end) {
-                        requestAnimationFrame(frame);
-                    }
+                    confetti({ particleCount: 6, angle: 60, spread: 65, origin: { x: 0 }, colors: ['#ffd700', '#00f3ff', '#b026ff', '#ffffff'] });
+                    confetti({ particleCount: 6, angle: 120, spread: 65, origin: { x: 1 }, colors: ['#ffd700', '#00f3ff', '#b026ff', '#ffffff'] });
+                    if (Date.now() < end) requestAnimationFrame(frame);
                 }());
             }
         }
 
-        /**
-         * ============================================================================
-         * INTERFAZ DE RESULTADO Y COMPROBANTE BLOQUEADO
-         * ============================================================================
-         */
         function renderLockedResult(record, wasAlreadyPlayed) {
             playPanel.classList.add('hidden');
             resultPanel.classList.remove('hidden');
 
             if (wasAlreadyPlayed && typeof record.finalRotation === 'number') {
                 currentRotation = record.finalRotation;
-                const size = canvas.parentElement.clientWidth;
-                drawWheel(size);
+                drawWheel(canvas.parentElement.clientWidth);
             }
 
             const alreadyBadge = wasAlreadyPlayed 
@@ -1275,14 +1159,12 @@
                     <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-emerald-400 via-amber-300 to-cyber-cyan"></div>
                     ${alreadyBadge}
 
-                    <!-- Cabecera del Certificado con Imagen Oficial del Canal -->
                     <div class="flex flex-col items-center text-center mb-4">
                         <div class="relative mb-3">
                             <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-emerald-400 via-amber-300 to-cyber-cyan shadow-[0_0_30px_rgba(255,215,0,0.65)] overflow-hidden">
                                 <img 
-                                    src="${CHANNEL_LOGO_SRC}" 
+                                    src="${XITO_AVATAR_SVG_URI}" 
                                     alt="XITO MODS Oficial" 
-                                    onerror="applyXitoFallbackAvatar(this)"
                                     class="w-full h-full object-cover object-center rounded-full bg-black block"
                                 >
                             </div>
@@ -1299,7 +1181,6 @@
                         </p>
                     </div>
 
-                    <!-- Instrucción Obligatoria y Número Oficial de WhatsApp -->
                     <div class="bg-emerald-950/60 border border-emerald-400/50 rounded-xl p-3.5 mb-4 text-center">
                         <p class="text-xs sm:text-sm text-gray-100 leading-relaxed">
                             Escríbeme a este WhatsApp <strong class="text-emerald-300 whitespace-nowrap">${OFFICIAL_WHATSAPP_DISPLAY}</strong> enviando la <strong class="text-amber-300">captura de pantalla</strong> de este comprobante junto con tu <strong class="text-cyber-cyan">Número de Registro</strong> para entregarte tu <strong>PANEL VIP</strong>.
@@ -1319,7 +1200,6 @@
                         </div>
                     </div>
 
-                    <!-- Datos Únicos del Certificado Anti-Falsificación -->
                     <div class="bg-black/80 border border-amber-400/50 rounded-xl p-4 space-y-2.5 text-xs sm:text-sm mb-4">
                         <div class="flex justify-between items-center border-b border-white/10 pb-2">
                             <span class="text-gray-400">Ganador:</span>
@@ -1414,6 +1294,16 @@
         }
 
         window.copyTextValue = function(textToCopy, successMessage = '¡Copiado al portapapeles!') {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    showToast(successMessage, '✅');
+                }).catch(() => fallbackCopy(textToCopy, successMessage));
+            } else {
+                fallbackCopy(textToCopy, successMessage);
+            }
+        };
+
+        function fallbackCopy(textToCopy, successMessage) {
             const tempInput = document.createElement('textarea');
             tempInput.value = textToCopy;
             tempInput.style.position = 'fixed';
@@ -1427,7 +1317,7 @@
                 showToast('Toma una captura de pantalla de tu comprobante.', '📸');
             }
             document.body.removeChild(tempInput);
-        };
+        }
 
         function showToast(message, icon = '⚡') {
             const toast = document.getElementById('toast-notification');
@@ -1455,8 +1345,24 @@
         const adminLoginError = document.getElementById('admin-login-error');
         const adminSearchInput = document.getElementById('admin-search-input');
         const adminFilterSelect = document.getElementById('admin-filter-select');
+        const adminRefreshBtn = document.getElementById('admin-refresh-btn');
         const adminResetAllBtn = document.getElementById('admin-reset-all-btn');
         const resetAllConfirmBar = document.getElementById('reset-all-confirm-bar');
+
+        async function fetchCloudRecords() {
+            if (!isApiConfigured || !adminSessionPassword) return;
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/giveaway/records`, {
+                    headers: { 'x-giveaway-admin': adminSessionPassword },
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (Array.isArray(data.records)) {
+                        allRegistryRecords = data.records;
+                    }
+                }
+            } catch (err) {}
+        }
 
         function openAdminModal() {
             adminModal.classList.remove('hidden');
@@ -1464,7 +1370,7 @@
             if (isAdminAuthenticated) {
                 adminLoginView.classList.add('hidden');
                 adminDashboardView.classList.remove('hidden');
-                renderAdminDashboard();
+                fetchCloudRecords().then(renderAdminDashboard);
             } else {
                 adminLoginView.classList.remove('hidden');
                 adminDashboardView.classList.add('hidden');
@@ -1483,7 +1389,6 @@
         openAdminBtn.addEventListener('click', openAdminModal);
         closeAdminBtn.addEventListener('click', closeAdminModal);
 
-        // Permitir abrir con Ctrl+Shift+A o hash #admin
         document.addEventListener('keydown', (e) => {
             if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
                 e.preventDefault();
@@ -1491,11 +1396,34 @@
             }
         });
 
-        adminLoginForm.addEventListener('submit', (e) => {
+        adminLoginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const entered = adminPasswordInput.value.trim();
-            if (entered === ADMIN_PASSWORD) {
+
+            if (isApiConfigured) {
+                try {
+                    const res = await fetch(`${API_BASE_URL}/api/giveaway/records`, {
+                        headers: { 'x-giveaway-admin': entered },
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        isAdminAuthenticated = true;
+                        adminSessionPassword = entered;
+                        allRegistryRecords = Array.isArray(data.records) ? data.records : [];
+                        adminLoginError.classList.add('hidden');
+                        adminLoginView.classList.add('hidden');
+                        adminDashboardView.classList.remove('hidden');
+                        showToast('Bienvenido al Panel Owner de XITO MODS', '👑');
+                        renderAdminDashboard();
+                        return;
+                    }
+                } catch (err) {}
+            }
+
+            const enteredHash = await sha256Hex(entered);
+            if (enteredHash === ADMIN_PASSWORD_HASH) {
                 isAdminAuthenticated = true;
+                adminSessionPassword = entered;
                 adminLoginError.classList.add('hidden');
                 adminLoginView.classList.add('hidden');
                 adminDashboardView.classList.remove('hidden');
@@ -1510,6 +1438,11 @@
 
         adminSearchInput.addEventListener('input', renderAdminDashboard);
         adminFilterSelect.addEventListener('change', renderAdminDashboard);
+        adminRefreshBtn.addEventListener('click', async () => {
+            await fetchCloudRecords();
+            renderAdminDashboard();
+            showToast('Registros actualizados.', '↻');
+        });
 
         adminResetAllBtn.addEventListener('click', () => {
             resetAllConfirmBar.classList.remove('hidden');
@@ -1521,58 +1454,63 @@
 
         document.getElementById('confirm-reset-all-yes').addEventListener('click', async () => {
             resetAllConfirmBar.classList.add('hidden');
-            if (!db || !currentFirebaseUser) {
-                await clearLocalDeviceLocks(deviceFingerprint);
-                unlockDeviceUIForNewSpin();
-                showToast('Dispositivo local reiniciado.', '🔄');
-                return;
-            }
-
-            try {
-                for (const item of allRegistryRecords) {
-                    if (item.isLocked !== false) {
-                        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'spins_registry', item.deviceId);
-                        await updateDoc(ref, {
-                            isLocked: false,
-                            resetCount: (item.resetCount || 0) + 1,
-                            lastResetAt: Date.now()
-                        });
-                    }
+            if (isApiConfigured) {
+                try {
+                    const res = await fetch(`${API_BASE_URL}/api/giveaway/reset-all`, {
+                        method: 'POST',
+                        headers: { 'x-giveaway-admin': adminSessionPassword },
+                    });
+                    if (!res.ok) throw new Error('Error reset-all');
+                    await fetchCloudRecords();
+                } catch (err) {
+                    showToast('Error al reiniciar todos los registros en la nube.', '⚠️');
+                    return;
                 }
-                await clearLocalDeviceLocks(deviceFingerprint);
-                unlockDeviceUIForNewSpin();
-                showToast('Todos los dispositivos fueron reiniciados correctamente.', '🔄');
-            } catch (err) {
-                showToast('Error al reiniciar todos los registros.', '⚠️');
+            } else {
+                allRegistryRecords = allRegistryRecords.map(item => ({
+                    ...item,
+                    isLocked: false,
+                    resetCount: (item.resetCount || 0) + 1
+                }));
             }
+            await clearLocalDeviceLocks(deviceFingerprint);
+            unlockDeviceUIForNewSpin();
+            renderAdminDashboard();
+            showToast('Todos los dispositivos fueron reiniciados correctamente.', '🔄');
         });
 
-        // Reiniciar intento de un dispositivo específico
         window.resetSingleDevice = async function(targetDeviceId) {
             if (!targetDeviceId) return;
 
-            // Si es el mismo dispositivo actual, desbloquear inmediatamente en local
             if (targetDeviceId === deviceFingerprint) {
                 await clearLocalDeviceLocks(deviceFingerprint);
                 unlockDeviceUIForNewSpin();
             }
 
-            if (db && currentFirebaseUser) {
+            if (isApiConfigured) {
                 try {
-                    const targetItem = allRegistryRecords.find(r => r.deviceId === targetDeviceId);
-                    const ref = doc(db, 'artifacts', appId, 'public', 'data', 'spins_registry', targetDeviceId);
-                    await updateDoc(ref, {
-                        isLocked: false,
-                        resetCount: (targetItem?.resetCount || 0) + 1,
-                        lastResetAt: Date.now()
+                    const res = await fetch(`${API_BASE_URL}/api/giveaway/reset/${encodeURIComponent(targetDeviceId)}`, {
+                        method: 'POST',
+                        headers: { 'x-giveaway-admin': adminSessionPassword },
                     });
+                    if (!res.ok) throw new Error('Error reset');
+                    await fetchCloudRecords();
+                    renderAdminDashboard();
                     showToast(`Intento reiniciado para dispositivo ${targetDeviceId}`, '✅');
+                    return;
                 } catch (err) {
                     showToast('No se pudo actualizar el dispositivo en la nube.', '⚠️');
+                    return;
                 }
-            } else {
-                showToast(`Dispositivo ${targetDeviceId} reiniciado localmente.`, '✅');
             }
+
+            const idx = allRegistryRecords.findIndex(r => r.deviceId === targetDeviceId);
+            if (idx >= 0) {
+                allRegistryRecords[idx].isLocked = false;
+                allRegistryRecords[idx].resetCount = (allRegistryRecords[idx].resetCount || 0) + 1;
+            }
+            renderAdminDashboard();
+            showToast(`Dispositivo ${targetDeviceId} reiniciado localmente.`, '✅');
         };
 
         function renderAdminDashboard() {
@@ -1670,42 +1608,6 @@
             }).join('');
         }
 
-        function startRealtimeRegistryListener() {
-            if (!db || !currentFirebaseUser) return;
-            try {
-                const registryCol = collection(db, 'artifacts', appId, 'public', 'data', 'spins_registry');
-                onSnapshot(registryCol, (snapshot) => {
-                    const records = [];
-                    snapshot.forEach((docSnap) => {
-                        records.push(docSnap.data());
-                    });
-                    allRegistryRecords = records;
-
-                    // Si el propietario reinició ESTE dispositivo desde otro navegador/dispositivo en tiempo real:
-                    const myCloudEntry = records.find(r => r.deviceId === deviceFingerprint);
-                    if (myCloudEntry && myCloudEntry.isLocked === false && !playPanel.classList.contains('hidden') === false) {
-                        clearLocalDeviceLocks(deviceFingerprint).then(() => {
-                            unlockDeviceUIForNewSpin();
-                            showToast('¡El administrador reinició tu intento! Ya puedes girar de nuevo.', '🎉');
-                        });
-                    }
-
-                    if (isAdminAuthenticated) {
-                        renderAdminDashboard();
-                    }
-                }, (error) => {
-                    console.warn('Error en listener de registros:', error);
-                });
-            } catch (err) {
-                console.warn('No se pudo suscribir al registro global:', err);
-            }
-        }
-
-        /**
-         * ============================================================================
-         * INICIALIZACIÓN Y EVENTOS
-         * ============================================================================
-         */
         spinForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             if (isSpinning) return;
@@ -1733,24 +1635,14 @@
         window.onload = async function () {
             resizeCanvas();
 
-            // Generar huella digital del dispositivo
             deviceFingerprint = await generateFingerprint();
             document.getElementById('device-id-display').textContent = `ID Dispositivo: ${deviceFingerprint}`;
 
-            // Limpiar registros de campañas anteriores
-            await purgeLegacyStorage(deviceFingerprint);
-
-            // Inicializar conexión con base de datos en tiempo real
-            await initFirebaseBackend();
-            startRealtimeRegistryListener();
-
-            // Verificar si este dispositivo ya participó o si fue reiniciado por el Admin
             const previousRecord = await checkExistingParticipation(deviceFingerprint);
             if (previousRecord) {
                 renderLockedResult(previousRecord, true);
             }
 
-            // Abrir modal admin automáticamente si la URL contiene #admin
             if (window.location.hash === '#admin') {
                 openAdminModal();
             }
